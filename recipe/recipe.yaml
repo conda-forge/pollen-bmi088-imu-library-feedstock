@@ -10,6 +10,8 @@ package:
 source:
   url: https://pypi.org/packages/source/p/pollen-BMI088-imu-library/pollen_bmi088_imu_library-${{ version }}.tar.gz
   sha256: e608960f634c71ee861f7023b4f9fcb3e1556b836da8cb2bd6594c079c5d0778
+  patches:
+    - patches/0001-Allow-newer-numpy-on-Python-3.14.patch
 
 build:
   number: 0
@@ -34,7 +36,10 @@ requirements:
   run:
     - python
     - smbus3 ==0.5.5
-    - numpy >=2.2.5,<2.3.0
+    # numpy <2.3 has no python 3.14 builds; keep in sync with the patch
+    - if: match(python, ">=3.14")
+      then: numpy >=2.3.2,<3
+      else: numpy >=2.2.5,<2.3.0
     - ahrs
 
 tests:
