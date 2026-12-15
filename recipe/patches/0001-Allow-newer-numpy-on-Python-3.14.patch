@@ -1,0 +1,32 @@
+From ca425fa39525644f328a789f4fb4d882550dffa6 Mon Sep 17 00:00:00 2001
+From: Ruben Arts <ruben.arts@hotmail.com>
+Date: Mon, 14 Dec 2026 10:34:53 +0100
+Subject: [PATCH] Allow newer numpy on Python 3.14
+
+numpy <2.3 does not support Python 3.14, so the upstream pin makes the
+package uninstallable there. Keep the pin for older Python versions.
+---
+ pyproject.toml | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index a0879d0..d27fd1e 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -11,7 +11,12 @@ readme = "README.md"
+ license = "Apache-2.0"
+ license-files = ["LICENSE"]
+ requires-python = ">=3.10"
+-dependencies = ["smbus3==0.5.5", "numpy>=2.2.5,<2.3.0", "ahrs"]
++dependencies = [
++    "smbus3==0.5.5",
++    "numpy>=2.2.5,<2.3.0; python_version < '3.14'",
++    "numpy>=2.3.2,<3; python_version >= '3.14'",
++    "ahrs",
++]
+ 
+ [tool.setuptools]
+ package-dir = { "" = "src" }
+-- 
+2.56.1
+
